@@ -272,7 +272,7 @@ module Ronin
                         summary: 'Manages the request headers'
 
       #
-      # The `headers` shell command.
+      # The `set_header` shell command.
       #
       # @param [String, nil] subcommand
       #   The optional sub-command (ex: `"set"` or `"unset"`).
@@ -299,8 +299,8 @@ module Ronin
           end
         when nil
           unless @http.headers.empty?
-            @http.headers.each do |header_name,header_value|
-              puts "#{colors.bold(header_name)}: #{header_value}"
+            @http.headers.each do |name,value|
+              puts "#{colors.bold(name)}: #{value}"
             end
           else
             puts "No request headers set"
