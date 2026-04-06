@@ -142,7 +142,7 @@ module Ronin
         #   The input stream to decrypt.
         #
         def process_input(input)
-          cipher.stream(input, block_size: @block_size, output: stdout)
+          cipher.stream(input, block_size: options[:block_size], output: stdout)
         end
 
       end
