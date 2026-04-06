@@ -136,8 +136,8 @@ module Ronin
             puts uri.query
           elsif options[:path_query]
             puts uri.request_uri
-          elsif options[:param]
-            puts uri.query_params[options[:param]]
+          elsif options[:query_param]
+            puts uri.query_params[options[:query_param]]
           elsif options[:fragment]
             puts uri.fragment
           elsif options[:status]

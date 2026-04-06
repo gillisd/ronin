@@ -89,6 +89,18 @@ describe Ronin::CLI::Commands::Url do
       end
     end
 
+    context "when the --query-param option is given" do
+      let(:query_param) { 'q' }
+
+      before { subject.options[:query_param] = query_param }
+
+      it "must print the query param value from the URL" do
+        expect {
+          subject.process_value(url)
+        }.to output(uri.query_params[query_param] + $/).to_stdout
+      end
+    end
+
     context "when the --fragment option is given" do
       before { subject.options[:fragment] = true }
 
