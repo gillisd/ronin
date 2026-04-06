@@ -334,7 +334,7 @@ module Ronin
         end
 
         # Mapping of style names to Symbols.
-        STYLES = {
+        BASE_STYLES = {
           # font styling
           'bold'      => :bold,
           'faint'     => :faint,
@@ -364,6 +364,16 @@ module Ronin
           'on_white'   => :on_white
         }
 
+        # Extended STYLES hash that supports hex() and on_hex() custom colors
+        STYLES = Hash.new do |h,k|
+          h[k] = BASE_STYLES.fetch(k) do |k|
+            unless k =~ /^(?:on_)?hex\(#?[0-9A-Fa-f]{6}\)$/
+              raise ArgumentError, "unknown style: #{k}"
+            end
+            k.to_sym
+          end
+        end
+
         #
         # Parses a style string.
         #
@@ -375,9 +385,9 @@ module Ronin
         #
         def parse_style(value)
           value.split(/\s*,\s*/).map do |style_name|
-            STYLES.fetch(style_name) do
+            STYLES[style_name] || (
               raise(OptionParser::InvalidArgument,"unknown style name: #{style_name}")
-            end
+            )
           end
         end
 
