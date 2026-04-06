@@ -131,6 +131,8 @@ module Ronin
             options[:cipher], key:       @key,
                               hash:      options[:hash],
                               password:  options[:password],
+                              iv:        options[:iv],
+                              padding:   options[:padding],
                               **kwargs
           )
         end
