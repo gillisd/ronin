@@ -53,6 +53,12 @@ module Ronin
                       },
                       desc: 'The hash algorithm to use for the password'
 
+        option :auth_tag, value: {
+                            type:  String,
+                            usage: 'STRING'
+                          },
+                          desc: 'Sets the authentication tag for AEAD ciphers (ex: AES-GCM)'
+
         option :iv, value: {
                       type:  String,
                       usage: 'STRING'
@@ -131,6 +137,7 @@ module Ronin
             options[:cipher], key:       @key,
                               hash:      options[:hash],
                               password:  options[:password],
+                              auth_tag:  options[:auth_tag],
                               **kwargs
           )
         end
