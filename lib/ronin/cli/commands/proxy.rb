@@ -504,7 +504,7 @@ module Ronin
         #   The data from a message.
         #
         def print_data(data)
-          if @hexdumper then @hexdumper.dump(data)
+          if @hexdumper then puts @hexdumper.dump(data)
           else               puts data
           end
         end
