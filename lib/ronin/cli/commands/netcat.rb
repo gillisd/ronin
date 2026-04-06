@@ -26,11 +26,9 @@ module Ronin
   class CLI
     module Commands
       #
-      # A `netcat` clone written in Ruby using the [io-endpoint] and
-      # [io-stream] gems.
+      # A `netcat` clone written in Ruby using the [async-io] gem.
       #
-      # [io-endpoint]: https://github.com/socketry/io-endpoint#readme
-      # [io-stream]: https://github.com/socketry/io-stream#readme
+      # [async-io]: https://github.com/socketry/async-io#readme
       #
       # ## Usage
       #
@@ -254,11 +252,9 @@ module Ronin
         # Loads the async-io library.
         #
         def load_async
-          require 'async'
           require 'async/notification'
-          require 'io/endpoint'
-          require 'io/endpoint/host_endpoint'
-          require 'io/stream'
+          require 'async/io'
+          require 'async/io/stream'
         end
 
         #
@@ -279,28 +275,26 @@ module Ronin
         #
         # Creates the async endpoint object.
         #
-        # @return [IO::Endpoint::HostEndpoint,
-        #          IO::Endpoint::UNIXEndpoint,]
-        #          IO::Endpoint::SSLEndpoint]
+        # @return [Async::IO::Endpoint]
         #
         def async_endpoint
           case @protocol
-          when :tcp  then IO::Endpoint.tcp(@host,@port)
-          when :udp  then IO::Endpoint.udp(@host,@port)
-          when :unix then IO::Endpoint.unix(options[:unix])
+          when :tcp  then Async::IO::Endpoint.tcp(@host,@port)
+          when :udp  then Async::IO::Endpoint.udp(@host,@port)
+          when :unix then Async::IO::Endpoint.unix(options[:unix])
           when :ssl
-            IO::Endpoint.ssl(@host,@port, hostname:    @host,
-                                          ssl_context: ssl_context)
+            Async::IO::Endpoint.ssl(@host,@port, hostname:    @host,
+                                                 ssl_context: ssl_context)
           end
         end
 
         #
         # Creates the async stdin stream.
         #
-        # @return [IO::Stream::Buffered]
+        # @return [Async::IO::Stream]
         #
         def async_stdin
-          IO::Stream::Buffered.wrap(self.stdin)
+          Async::IO::Stream.new(Async::IO::Generic.new(self.stdin))
         end
 
         #
@@ -320,7 +314,7 @@ module Ronin
                        exit(1)
                      end
 
-            stream = IO::Stream::Buffered.wrap(socket)
+            stream = Async::IO::Stream.new(socket)
 
             begin
               client = task.async do
@@ -369,7 +363,7 @@ module Ronin
               end
 
               clients << socket
-              stream = IO::Stream::Buffered.wrap(socket)
+              stream = Async::IO::Stream.new(socket)
 
               begin
                 while (data = stream.read_partial(buffer_size))
